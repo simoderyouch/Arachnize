@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h1>WebSocket Connection Test</h1>
+    <div id="status">Disconnected</div>
+    <button onclick="connect()">Connect</button>
+    <button onclick="disconnect()">Disconnect</button>
+    <button onclick="sendPing()">Send Ping</button>
+    <div id="messages" style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin: 10px 0;"></div>
+
+    <script>
+        let ws = null;
+        const statusDiv = document.getElementById('status');
+        const messagesDiv = document.getElementById('messages');
+
+        function log(message) {
+            const p = document.createElement('p');
+            p.style.margin = '2px 0';
+            p.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            messagesDiv.appendChild(p);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function connect() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                log('Already connected');
+                return;
+            }
+
+            const url = 'ws://localhost:8000/ws/executions';
+            log(`Connecting to ${url}...`);
+            log(`Current origin: ${window.location.origin}`);
+            
+            ws = new WebSocket(url);
+
+            ws.onopen = function() {
+                statusDiv.textContent = 'Connected';
+                statusDiv.style.color = 'green';
+                log('✅ Connected successfully');
+            };
+
+            ws.onmessage = function(event) {
+                log(`📥 Received: ${event.data}`);
+            };
+
+            ws.onerror = function(error) {
+                statusDiv.textContent = 'Error';
+                statusDiv.style.color = 'red';
+                log(`❌ Error occurred`);
+                log(`WebSocket readyState: ${ws.readyState}`);
+                log(`Error object: ${JSON.stringify(error)}`);
+            };
+
+            ws.onclose = function(event) {
+                statusDiv.textContent = 'Disconnected';
+                statusDiv.style.color = 'red';
+                log(`🔌 Closed: Code ${event.code}, Reason: ${event.reason || 'No reason'}`);
+                log(`Was clean: ${event.wasClean}`);
+            };
+        }
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+            }
+        }
+
+        function sendPing() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ type: 'ping' }));
+                log('📤 Sent ping');
+            } else {
+                log('Not connected');
+            }
+        }
+
+        // Auto-connect when page loads
+        window.onload = function() {
+            log('Page loaded, auto-connecting...');
+            setTimeout(connect, 1000);
+        };
+    </script>
+</body>
+</html>

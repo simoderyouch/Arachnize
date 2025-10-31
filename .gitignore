@@ -1,0 +1,97 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Test / coverage
+.pytest_cache/
+.tox/
+.coverage
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints
+
+# === Node / Frontend ===
+node_modules/
+frontend/node_modules/
+
+# Next.js build / runtime
+.next/
+frontend/.next/
+/.next
+out/
+
+# Specific large native SWC binaries that exceed GitHub limits
+frontend/node_modules/@next/swc-*-*/*.node
+frontend/node_modules/@next/swc-*-*/*.node
+**/@next/swc-*-*/**/*.node
+
+# Lockfiles (optionally keep if you want deterministic installs)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Vite / build artifacts
+dist/
+
+# === OS / editors ===
+.DS_Store
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+*.log
+
+# Environment / secrets
+.env
+.env.*
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Docker
+docker-compose.override.yml
+Dockerfile.*
+
+# Misc large or binary files
+*.tar
+*.zip
+*.gz
+*.iso
+*.exe
+*.bin
+
+# Git internals created by history rewrite tools
+.git-rewrite/
+.git-rewrite-*
+
+# Ignore local IDE history or temp
+.history/
+*~
+
+# Project specific
+backend/.env
+backend/.venv
+backend/credentials.json
+
+
+
+
+frontend/.env
+# End of gitignore
+
