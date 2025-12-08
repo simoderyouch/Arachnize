@@ -1,0 +1,440 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-11-15T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2025.1.0",
+  "resources": [
+    {
+      "_id": "wrk_arachnize",
+      "parentId": null,
+      "modified": 0,
+      "created": 0,
+      "name": "Arachnize Backend",
+      "description": "Workspace for testing Arachnize Backend API",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_arachnize",
+      "parentId": "wrk_arachnize",
+      "color": "",
+      "isPrivate": false,
+      "data": {
+        "base_url": "http://localhost:8000",
+        "auth_token": "",
+        "api_secret": ""
+      },
+      "_type": "environment"
+    },
+
+    {
+      "_id": "grp_workflows",
+      "parentId": "wrk_arachnize",
+      "name": "Workflows",
+      "description": "Endpoints to manage workflows",
+      "_type": "request_group"
+    },
+    {
+      "_id": "grp_credentials",
+      "parentId": "wrk_arachnize",
+      "name": "Credentials",
+      "description": "Credential management endpoints",
+      "_type": "request_group"
+    },
+    {
+      "_id": "grp_executions",
+      "parentId": "wrk_arachnize",
+      "name": "Executions",
+      "description": "Execution and queue related endpoints",
+      "_type": "request_group"
+    },
+    {
+      "_id": "grp_monitoring",
+      "parentId": "wrk_arachnize",
+      "name": "Monitoring",
+      "description": "Monitoring and metrics endpoints",
+      "_type": "request_group"
+    },
+    {
+      "_id": "grp_analytics",
+      "parentId": "wrk_arachnize",
+      "name": "Analytics",
+      "description": "Analytics endpoints",
+      "_type": "request_group"
+    },
+    {
+      "_id": "grp_misc",
+      "parentId": "wrk_arachnize",
+      "name": "Misc",
+      "description": "Root, health and miscellaneous endpoints",
+      "_type": "request_group"
+    },
+
+    {
+      "_id": "req_root",
+      "parentId": "grp_misc",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/",
+      "name": "Root",
+      "description": "API root",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_health",
+      "parentId": "grp_misc",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/health",
+      "name": "Health Check",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_workflows",
+      "parentId": "grp_workflows",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/api/workflows",
+      "name": "Get Workflows (user)",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_create_workflow",
+      "parentId": "grp_workflows",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/api/workflows",
+      "name": "Create Workflow (user)",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false},
+        {"name": "Content-Type", "value": "application/json", "disabled": false}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Arachnize Amazon Scrape\",\n  \"description\": \"Scrape Amazon product page for title, price and features\",\n  \"definition\": \"{\"nodes\":[{\"id\":\"7427f2ac-64d7-4b00-ba9b-914aed517068\",\"data\":{\"type\":\"LAUNCH_BROWSER\",\"inputs\":{\"Website Url\":\"https://www.amazon.com/CyberPowerPC-i7-14700F-GeForce-Windows-GXiVR8040A17/dp/B0DW48GN42/ref=sr_1_1?_encoding=UTF8&content-id=amzn1.sym.edf433e2-b6d4-408e-986d-75239a5ced10&dib=eyJ2IjoiMSJ9.jj-pby7Poh6-7jeRz-cm3g05GnNF__WGvsnVvR0UcPpn5v7Yv_eYd1c_NhFckHxKzkiJKEarJg-rDLKVLK0sZ3i9OHLzM5nC5400VO2xfDqYbCSSfmCXgbFoUt6GsRtJEgKUCn4ll4vR4F52zeVt10DHNmT6jap06SLcCGn3yul1xnr1QZmFtdrPHwwnFKNM1b4D23N49i8YYfcHXfaOFtFoVEf81W3o1zI7Q0mclY-dIVKq71dTDw4m5gpkaAYU3imA5R5-cwlXra9bCPdx02UKhUTtQnlwNoA-DAaqHts.8GQ-vyaEaQ4x6BSIgXfRGqQPBxFqFqATn32eTnt48m8&dib_tag=se&keywords=gaming&pd_rd_r=f9a70306-5d2b-4a54-84e1-c47b3bd8d42e&pd_rd_w=gLuq6&pd_rd_wg=ZRwXv&qid=1759692234&sr=8-1\"}},\"position\":{\"x\":350,\"y\":650},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":204},\"selected\":false,\"dragging\":false},{\"id\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"data\":{\"type\":\"PAGE_TO_HTML\",\"inputs\":{\"Web page\":\"\"}},\"position\":{\"x\":950,\"y\":650},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":188},\"selected\":false,\"dragging\":false},{\"id\":\"7834ebe1-8a5b-439c-92a1-df4df9f2d3c8\",\"data\":{\"type\":\"EXTRACT_TEXT_FROM_ELEMENT\",\"inputs\":{\"Html\":\"\",\"Selector\":\"#productTitle\"}},\"position\":{\"x\":1750,\"y\":350},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":316},\"selected\":false,\"dragging\":false},{\"id\":\"3da95592-2e38-4c8b-abaf-d3dc90eac860\",\"data\":{\"type\":\"EXTRACT_TEXT_FROM_ELEMENT\",\"inputs\":{\"Html\":\"\",\"Selector\":\".a-price .a-offscreen\"}},\"position\":{\"x\":1750,\"y\":750},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":316},\"selected\":false,\"dragging\":false},{\"id\":\"cc04fa5a-3fed-42f4-8e7a-5ba8d8a406b8\",\"data\":{\"type\":\"EXTRACT_TEXT_FROM_ELEMENT\",\"inputs\":{\"Html\":\"\",\"Selector\":\"#feature-bulWDWDWDlets ul\"}},\"position\":{\"x\":1800,\"y\":1150},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":316},\"selected\":false,\"dragging\":false}],\"edges\":[{\"source\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"sourceHandle\":\"HTML\",\"target\":\"7834ebe1-8a5b-439c-92a1-df4df9f2d3c8\",\"targetHandle\":\"Html\",\"animated\":true,\"id\":\"xy-edge__bedc02fd-28f6-4cec-9181-1961e36c00f1HTML-7834ebe1-8a5b-439c-92a1-df4df9f2d3c8Html\"},{\"source\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"sourceHandle\":\"HTML\",\"target\":\"3da95592-2e38-4c8b-abaf-d3dc90eac860\",\"targetHandle\":\"Html\",\"animated\":true,\"id\":\"xy-edge__bedc02fd-28f6-4cec-9181-1961e36c00f1HTML-3da95592-2e38-4c8b-abaf-d3dc90eac860Html\"},{\"source\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"sourceHandle\":\"HTML\",\"target\":\"cc04fa5a-3fed-42f4-8e7a-5ba8d8a406b8\",\"targetHandle\":\"Html\",\"animated\":true,\"id\":\"xy-edge__bedc02fd-28f6-4cec-9181-1961e36c00f1HTML-cc04fa5a-3fed-42f4-8e7a-5ba8d8a406b8Html\"},{\"source\":\"7427f2ac-64d7-4b00-ba9b-914aed517068\",\"sourceHandle\":\"Web page\",\"target\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"targetHandle\":\"Web page\",\"animated\":true,\"id\":\"xy-edge__7427f2ac-64d7-4b00-ba9b-914aed517068Web page-bedc02fd-28f6-4cec-9181-1961e36c00f1Web page\"}],\"viewport\":{\"x\":-98.27721941418542,\"y\":-207.97356232999346,\"zoom\":0.6082222468880487}}\",\n  \"user_id\": \"user_test_123\"\n}"
+      },
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_workflow",
+      "parentId": "grp_workflows",
+      "url": "{{ base_url }}/api/workflows/:workflow_id",
+      "name": "Get Workflow by ID",
+      "method": "GET",
+      "description": "Replace :workflow_id in the URL with the workflow id",
+      "headers": [],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_update_workflow",
+      "parentId": "grp_workflows",
+      "url": "{{ base_url }}/api/workflows/:workflow_id",
+      "name": "Update Workflow",
+      "method": "PUT",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json", "disabled": false}
+      ],
+      "body": {"mimeType": "application/json","text": "{\n  \"name\": \"Arachnize Amazon Scrape - Updated\",\n  \"description\": \"Add price selector and mark published\",\n  \"definition\": \"{\"nodes\":[{\"id\":\"7427f2ac-64d7-4b00-ba9b-914aed517068\",\"data\":{\"type\":\"LAUNCH_BROWSER\",\"inputs\":{\"Website Url\":\"https://www.amazon.com/CyberPowerPC-i7-14700F-GeForce-Windows-GXiVR8040A17/dp/B0DW48GN42/ref=sr_1_1?_encoding=UTF8&content-id=amzn1.sym.edf433e2-b6d4-408e-986d-75239a5ced10&dib=eyJ2IjoiMSJ9.jj-pby7Poh6-7jeRz-cm3g05GnNF__WGvsnVvR0UcPpn5v7Yv_eYd1c_NhFckHxKzkiJKEarJg-rDLKVLK0sZ3i9OHLzM5nC5400VO2xfDqYbCSSfmCXgbFoUt6GsRtJEgKUCn4ll4vR4F52zeVt10DHNmT6jap06SLcCGn3yul1xnr1QZmFtdrPHwwnFKNM1b4D23N49i8YYfcHXfaOFtFoVEf81W3o1zI7Q0mclY-dIVKq71dTDw4m5gpkaAYU3imA5R5-cwlXra9bCPdx02UKhUTtQnlwNoA-DAaqHts.8GQ-vyaEaQ4x6BSIgXfRGqQPBxFqFqATn32eTnt48m8&dib_tag=se&keywords=gaming&pd_rd_r=f9a70306-5d2b-4a54-84e1-c47b3bd8d42e&pd_rd_w=gLuq6&pd_rd_wg=ZRwXv&qid=1759692234&sr=8-1\"}},\"position\":{\"x\":350,\"y\":650},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":204},\"selected\":false,\"dragging\":false},{\"id\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"data\":{\"type\":\"PAGE_TO_HTML\",\"inputs\":{\"Web page\":\"\"}},\"position\":{\"x\":950,\"y\":650},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":188},\"selected\":false,\"dragging\":false},{\"id\":\"7834ebe1-8a5b-439c-92a1-df4df9f2d3c8\",\"data\":{\"type\":\"EXTRACT_TEXT_FROM_ELEMENT\",\"inputs\":{\"Html\":\"\",\"Selector\":\"#productTitle\"}},\"position\":{\"x\":1750,\"y\":350},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":316},\"selected\":false,\"dragging\":false},{\"id\":\"3da95592-2e38-4c8b-abaf-d3dc90eac860\",\"data\":{\"type\":\"EXTRACT_TEXT_FROM_ELEMENT\",\"inputs\":{\"Html\":\"\",\"Selector\":\".a-price .a-offscreen\"}},\"position\":{\"x\":1750,\"y\":750},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":316},\"selected\":false,\"dragging\":false},{\"id\":\"cc04fa5a-3fed-42f4-8e7a-5ba8d8a406b8\",\"data\":{\"type\":\"EXTRACT_TEXT_FROM_ELEMENT\",\"inputs\":{\"Html\":\"\",\"Selector\":\"#feature-bulWDWDWDlets ul\"}},\"position\":{\"x\":1800,\"y\":1150},\"type\":\"FlowScrapeNode\",\"dragHandle\":\".drag-handle\",\"measured\":{\"width\":420,\"height\":316},\"selected\":false,\"dragging\":false}],\"edges\":[{\"source\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"sourceHandle\":\"HTML\",\"target\":\"7834ebe1-8a5b-439c-92a1-df4df9f2d3c8\",\"targetHandle\":\"Html\",\"animated\":true,\"id\":\"xy-edge__bedc02fd-28f6-4cec-9181-1961e36c00f1HTML-7834ebe1-8a5b-439c-92a1-df4df9f2d3c8Html\"},{\"source\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"sourceHandle\":\"HTML\",\"target\":\"3da95592-2e38-4c8b-abaf-d3dc90eac860\",\"targetHandle\":\"Html\",\"animated\":true,\"id\":\"xy-edge__bedc02fd-28f6-4cec-9181-1961e36c00f1HTML-3da95592-2e38-4c8b-abaf-d3dc90eac860Html\"},{\"source\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"sourceHandle\":\"HTML\",\"target\":\"cc04fa5a-3fed-42f4-8e7a-5ba8d8a406b8\",\"targetHandle\":\"Html\",\"animated\":true,\"id\":\"xy-edge__bedc02fd-28f6-4cec-9181-1961e36c00f1HTML-cc04fa5a-3fed-42f4-8e7a-5ba8d8a406b8Html\"},{\"source\":\"7427f2ac-64d7-4b00-ba9b-914aed517068\",\"sourceHandle\":\"Web page\",\"target\":\"bedc02fd-28f6-4cec-9181-1961e36c00f1\",\"targetHandle\":\"Web page\",\"animated\":true,\"id\":\"xy-edge__7427f2ac-64d7-4b00-ba9b-914aed517068Web page-bedc02fd-28f6-4cec-9181-1961e36c00f1Web page\"}],\"viewport\":{\"x\":-98.27721941418542,\"y\":-207.97356232999346,\"zoom\":0.6082222468880487}}\",\n  \"status\": \"PUBLISHED\"\n}"},
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_delete_workflow",
+      "parentId": "grp_workflows",
+      "url": "{{ base_url }}/api/workflows/:workflow_id",
+      "name": "Delete Workflow",
+      "method": "DELETE",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_execute_workflow",
+      "parentId": "grp_workflows",
+      "url": "{{ base_url }}/api/workflows/:workflow_id/execute",
+      "name": "Execute Workflow (manual)",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_duplicate_workflow",
+      "parentId": "grp_workflows",
+      "url": "{{ base_url }}/api/workflows/:workflow_id/duplicate",
+      "name": "Duplicate Workflow",
+      "method": "POST",
+      "body": {"mimeType": "application/json","text": "{\n  \"name\": \"Arachnize Amazon Scrape (Copy)\",\n  \"description\": \"Duplicate for selector testing\",\n  \"user_id\": \"user_test_123\"\n}"},
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_publish_workflow",
+      "parentId": "grp_workflows",
+      "url": "{{ base_url }}/api/workflows/:workflow_id/publish",
+      "name": "Publish Workflow",
+      "method": "POST",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_create_credential",
+      "parentId": "grp_credentials",
+      "url": "{{ base_url }}/api/credentials",
+      "name": "Create Credential",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false},
+        {"name": "Content-Type", "value": "application/json", "disabled": false}
+      ],
+      "body": {"mimeType": "application/json","text": "{\n  \"name\": \"MY_API_KEY\",\n  \"value\": \"supersecret-value-123\",\n  \"user_id\": \"user_test_123\"\n}"},
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_credentials",
+      "parentId": "grp_credentials",
+      "url": "{{ base_url }}/api/credentials",
+      "name": "Get Credentials",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_delete_credential",
+      "parentId": "grp_credentials",
+      "url": "{{ base_url }}/api/credentials/:credential_id",
+      "name": "Delete Credential",
+      "method": "DELETE",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_exec_api_secret",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/execute?workflowId=:workflow_id",
+      "name": "Queue Execution via API Secret",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "{{ api_secret }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_execution_status",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id/status",
+      "name": "Get Execution Status",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_execution_progress",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id/progress",
+      "name": "Get Execution Progress",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_execution",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id",
+      "name": "Get Execution",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_execution_phases",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id/phases",
+      "name": "Get Execution with Phases",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_execution_logs",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id/logs",
+      "name": "Get Execution Logs",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_stop_execution",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id",
+      "name": "Stop Execution (POST)",
+      "method": "POST",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_workflow_executions",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/workflow/:workflow_id",
+      "name": "Get Workflow Executions",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_execute_async",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/workflow/:workflow_id/execute-async",
+      "name": "Execute Workflow Async (user)",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_queue_stats",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/queue/stats",
+      "name": "Get Queue Stats",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_cancel_execution",
+      "parentId": "grp_executions",
+      "url": "{{ base_url }}/api/executions/:execution_id/cancel",
+      "name": "Cancel Execution",
+      "method": "POST",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_health",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/health",
+      "name": "Monitoring - Health",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_workers",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/workers",
+      "name": "Monitoring - Workers",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_queues",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/queues",
+      "name": "Monitoring - Queues",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_metrics_get",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/metrics?hours=1",
+      "name": "Monitoring - Metrics (GET)",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_metrics_post",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/metrics",
+      "name": "Monitoring - Record Metric (POST)",
+      "method": "POST",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json", "disabled": false}
+      ],
+      "body": {"mimeType": "application/json","text": "{\n  \"metric_name\": \"queue_length\",\n  \"value\": 12,\n  \"tags\": {\"env\": \"dev\"}\n}"},
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_errors",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/errors?hours=24",
+      "name": "Monitoring - Errors",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_monitoring_dashboard",
+      "parentId": "grp_monitoring",
+      "url": "{{ base_url }}/api/monitoring/dashboard",
+      "name": "Monitoring - Dashboard",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_analytics_periods",
+      "parentId": "grp_analytics",
+      "url": "{{ base_url }}/api/analytics/periods",
+      "name": "Analytics - Periods",
+      "method": "GET",
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_analytics_stats",
+      "parentId": "grp_analytics",
+      "url": "{{ base_url }}/api/analytics/stats?period=30d",
+      "name": "Analytics - Stats",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_analytics_execution_stats",
+      "parentId": "grp_analytics",
+      "url": "{{ base_url }}/api/analytics/execution-stats?period=30d",
+      "name": "Analytics - Execution Stats",
+      "method": "GET",
+      "headers": [
+        {"name": "Authorization", "value": "Bearer {{ auth_token }}", "disabled": false}
+      ],
+      "_type": "request"
+    }
+
+  ]
+}
