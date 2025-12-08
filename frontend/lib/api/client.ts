@@ -35,6 +35,8 @@ class ApiClient {
       // During auth loading or when not authenticated, return empty headers
       return {};
     }
+
+    console.log("API Client - using token:", token);
     
     return {
       "Authorization": `Bearer ${token}`
