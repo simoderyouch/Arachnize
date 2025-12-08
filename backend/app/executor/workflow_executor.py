@@ -43,7 +43,7 @@ class WorkflowEnvironment:
     async def cleanup(self):
         """Enhanced cleanup with comprehensive resource management"""
         try:
-            logger.info("Starting enhanced environment cleanup")
+            logger.info("Starting Environment cleanup")
             
             # Close page first
             if self.page:
